@@ -193,3 +193,103 @@ By flattening the setup down to one script that handles the state via RAM calcul
 Let me know how this configuration tests out tomorrow! If your other IPC modules still freeze during startup, we can check your core Polybar boot script to see if adding an asynchronous fork pattern (&) there cleans it up completely.
 
 
+
+------------------------------
+## Alternative: What if you still want colored text?
+If you don't want plain white or black text and want a colorful high-contrast text range, you can shift the color space of your 1x1 pixel to HSL (Hue, Saturation, Lightness).
+Instead of simple inversion (which changes the Hue and keeps the mid-tone Lightness identical), you keep the color identity (Hue) but invert only the lightness and push it away from the gray middle zone:
+
+TEXT_COLOR=$(magick input.png -crop 20x20+X+Y -scale 1x1! \
+  -colorspace HSL \
+  -format "%[fx:u.h*360],%[fx:u.s*100]%,%[fx:u.l > 0.5 ? 15 : 85]%" info:)
+# Output will format as HSL values ready for use, like: hsl(210, 80%, 85%)
+
+
+* 
+* The Math: If the background's lightness (u.l) is > 0.5 (bright), it outputs a very dark tint (15%) of that same color. If the background is dark, it outputs a very bright tint (85%). Middle grays are pushed out of the dead-zone to either very dark gray or very light gray.
+* 
+
+Are you overlaying this text directly back onto the image using an ImageMagick command like -annotate or -draw? If you are, I can show you how to pipe this $TEXT_COLOR variable straight into your rendering script to update it dynamically. [3, 4] 
+
+[1] [https://ux.stackexchange.com](https://ux.stackexchange.com/questions/8297/choosing-high-contrast-text-color-in-relation-to-background-color-dynamically)
+[2] [https://stackoverflow.com](https://stackoverflow.com/questions/71354408/color-contrast-formula-imagemagick)
+[3] [https://jqmagick.imagemagick.org](https://jqmagick.imagemagick.org/discourse-server/viewtopic.php?t=31034)
+[4] [https://usage.imagemagick.org](https://usage.imagemagick.org/text/)
+
+
+
+-------------------------------------------
+
+If you don't want to lock the text to the exact same color family (Hue), you can get highly attractive, vibrant contrast by utilizing Complementary Colors or Split-Complements.
+The secret to making these look professional rather than jarring is to combine the Hue shift with the same Lightness flip we used earlier. [1] 
+Three excellent color-theory strategies work perfectly in ImageMagick:
+------------------------------
+## Strategy 1: The Strict Complementary (High Drama)
+This shifts the hue by exactly 180 degrees to find the absolute opposite color on the color wheel (e.g., Blue shifts to Orange, Green shifts to Magenta). [2, 3] 
+
+* 
+* The Math: (hue + 0.5) % 1.0 loops the color wheel seamlessly.
+* Why it looks good: Because we still flip the lightness, a dark forest green background will get a crisp, glowing lavender-pink text overlay, instead of a murky opposite.
+* 
+
+FOREGROUND_COLOR=$(magick xc:"$INPUT_COLOR" \
+  -format "hsl(%[fx:((hue+0.5)%1)*360],%[fx:saturation*100]%%,%[fx:lightness > 0.5 ? 15 : 85]%%)" info:)
+
+------------------------------
+## Strategy 2: The Split-Complementary (Vibrant & Sophisticated) — Recommended
+Instead of jumping directly opposite (which can occasionally cause visual "vibration"), a split-complementary shifts the hue by roughly 150 degrees (or 0.42 in ImageMagick’s 0-1 scale).
+
+* 
+* Why it looks good: It results in much more modern, cinematic pairings. For example, if your background is deep navy blue, instead of jumping to stark bright orange, it will pair it with a beautiful, soft pastel gold.
+* 
+
+FOREGROUND_COLOR=$(magick xc:"$INPUT_COLOR" \
+  -format "hsl(%[fx:((hue+0.42)%1)*360],%[fx:saturation*100]%%,%[fx:lightness > 0.5 ? 15 : 85]%%)" info:)
+
+------------------------------
+## Strategy 3: The High-Saturation Jewel Tone
+If your background is completely desaturated (grays, whites, blacks, or muddy colors), you can completely override the saturation channel to force the text to be a rich, glowing jewel tone. [4] 
+
+* 
+* The Setup: Keep the lightness flip, but force the saturation*100 variable to a static, vivid 85%% or 90%%.
+* Why it looks good: Any dull mid-gray background instantly gets injected with a striking, highly saturated accent text that commands attention without getting lost in the gray dead-zone.
+* 
+
+FOREGROUND_COLOR=$(magick xc:"$INPUT_COLOR" \
+  -format "hsl(%[fx:((hue+0.42)%1)*360],90%%,%[fx:lightness > 0.5 ? 15 : 85]%%)" info:)
+
+------------------------------
+## The Updated Swatch Test Script
+Here is the script revised with the Split-Complementary method (Strategy 2) so you can test how dynamic colors look across different backgrounds:
+
+#!/usr/bin/env bash
+# Check if a hex color argument was passed; otherwise default to a tricky mid-gray
+INPUT_COLOR="${1:-#808080}"
+
+echo "Processing background color: $INPUT_COLOR"
+# 1. Split-Complementary Hue Shift (+150 degrees / 0.42) paired with a Lightness Flip.
+FOREGROUND_COLOR=$(magick xc:"$INPUT_COLOR" \
+  -format "hsl(%[fx:((hue + 0.42) % 1) * 360],%[fx:saturation * 100]%%,%[fx:lightness > 0.5 ? 15 : 85]%%)" info:)
+
+echo "Calculated high-contrast foreground color: $FOREGROUND_COLOR"
+# 2. Generate a 100x100 swatch image 
+magick -size 100x100 xc:"$INPUT_COLOR" \
+  -fill "$FOREGROUND_COLOR" \
+  -gravity Center \
+  -pointsize 72 \
+  -font DejaVu-Sans-Bold \
+  -annotate +0+0 "A" \
+  test_swatch.png
+
+echo "Success! Open 'test_swatch.png' to see how the text looks."
+
+Try running this updated script against a dark blue (#002244) or a rich red (#880000). Do you prefer the Split-Complementary color shifts, or would you like to see how to program an Analogous shift (which shifts the color only slightly, like green to a cool teal)? [1] 
+
+[1] [https://colorsontheweb.com](https://colorsontheweb.com/color-theory/color-contrast/)
+[2] [https://usage.imagemagick.org](https://usage.imagemagick.org/color_mods/)
+[3] [https://kapa99.com](https://kapa99.com/blog/a-simple-guide-to-understand-contrasting-colors/)
+[4] [https://www.palettehunt.com](https://www.palettehunt.com/colors/best-colors-for-high-contrast-coloring)
+
+
+
+

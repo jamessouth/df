@@ -25,6 +25,9 @@ trap cleanup HUP INT TERM EXIT
 [ -p "$FIFO" ] || mkfifo "$FIFO" || exit 1
 cd "$DIR" || exit 1
 
+#DR=$(dirname "$0")
+#. "${DR}/scripts/updatecolors" 
+
 while true; do
     printf '%s\n' ./* | shuf > "$FIFO" &
     pipe_pid=$!
@@ -33,21 +36,34 @@ while true; do
 	[ -e "$f" ] || continue
         feh --bg-center "$f" >/dev/null 2>&1
 
-	btcolor=$(magick "$f" -crop 20x20+1080+0 -scale 1x1\! -channel RGB -negate -format "#%[hex:p{0,0}]\n" info:)
-	echo "$btcolor" > /dev/shm/bluetooth_color_tmp
-	mv /dev/shm/bluetooth_color_tmp /dev/shm/bluetooth_color
-	#polybar-msg -p $(cat /dev/shm/topbarpid) action bluetooth send "%{F$btcolor}%{T1}bt %{T3}$(cat /dev/shm/bluetooth_icon)"
-	polybar-msg -p 12426 action bluetooth send "%{F$btcolor}%{T1}bt %{T3}$(cat /dev/shm/bluetooth_icon)"
+        btlcolor=$(magick "$f" -crop 20x20+1050+0 -scale 1x1\! -colorspace HSL -fx "channel(((u.r + (0.4 + rand()*0.2)) % 1), 0.9 + rand()*0.1, u.b > 0.5 ? (0.1 + rand()*0.1) : (0.9 + rand()*0.1))" -colorspace sRGB -depth 8 -format "#%[hex:u]\n" info:)
+        echo "$btlcolor" > /dev/shm/bluetooth_lab_color_tmp
+        mv /dev/shm/bluetooth_lab_color_tmp /dev/shm/bluetooth_lab_color
+
+        btocolor=$(magick "$f" -crop 20x20+1070+0 -scale 1x1\! -colorspace HSL -fx "channel(((u.r + (0.4 + rand()*0.2)) % 1), 0.9 + rand()*0.1, u.b > 0.5 ? (0.1 + rand()*0.1) : (0.9 + rand()*0.1))" -colorspace sRGB -depth 8 -format "#%[hex:u]\n" info:)
+        echo "$btocolor" > /dev/shm/bluetooth_out_color_tmp
+        mv /dev/shm/bluetooth_out_color_tmp /dev/shm/bluetooth_out_color
+
+        #polybar-msg -p $(cat /dev/shm/topbarpid) action bluetooth send "%{F$btcolor}%{T1}bt %{T3}$(cat /dev/shm/bluetooth_icon)"
+        polybar-msg -p 28378 action bluetooth send "%{F$btlcolor}%{T1}bt %{F$btocolor}%{T3}$(cat /dev/shm/bluetooth_icon)"
 
 
-	tvcolor=$(magick "$f" -crop 20x20+1100+0 -scale 1x1\! -channel RGB -negate -format "#%[hex:p{0,0}]\n" info:)
-	echo "$tvcolor" > /dev/shm/tv_color_tmp
-	mv /dev/shm/tv_color_tmp /dev/shm/tv_color
-	#polybar-msg -p $(cat /dev/shm/topbarpid) action tv send "%{F$tvcolor}%{T1}tv %{T3}$(cat /dev/shm/tv_icon)"
-	polybar-msg -p 12426 action tv send "%{F$tvcolor}%{T1}tv %{T3}$(cat /dev/shm/tv_icon)"
+        tvlcolor=$(magick "$f" -crop 20x20+1110+0 -scale 1x1\! -colorspace HSL -fx "channel(((u.r + (0.4 + rand()*0.2)) % 1), 0.9 + rand()*0.1, u.b > 0.5 ? (0.1 + rand()*0.1) : (0.9 + rand()*0.1))" -colorspace sRGB -depth 8 -format "#%[hex:u]\n" info:)
+        echo "$tvlcolor" > /dev/shm/tv_lab_color_tmp
+        mv /dev/shm/tv_lab_color_tmp /dev/shm/tv_lab_color
+
+        tvocolor=$(magick "$f" -crop 20x20+1130+0 -scale 1x1\! -colorspace HSL -fx "channel(((u.r + (0.4 + rand()*0.2)) % 1), 0.9 + rand()*0.1, u.b > 0.5 ? (0.1 + rand()*0.1) : (0.9 + rand()*0.1))" -colorspace sRGB -depth 8 -format "#%[hex:u]\n" info:)
+        echo "$tvocolor" > /dev/shm/tv_out_color_tmp
+        mv /dev/shm/tv_out_color_tmp /dev/shm/tv_out_color
+
+        #polybar-msg -p $(cat /dev/shm/topbarpid) action tv send "%{F$tvcolor}%{T1}tv %{T3}$(cat /dev/shm/tv_icon)"
+        polybar-msg -p 28378 action tv send "%{F$tvlcolor}%{T1}tv %{F$tvocolor}%{T3}$(cat /dev/shm/tv_icon)"
 
 
 
+
+
+#	udc "$f"
 
         if [ -n "$zpid" ]; then
             kill "$zpid" 2>/dev/null

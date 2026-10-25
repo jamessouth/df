@@ -9,4 +9,6 @@ while pgrep -u $UID -x polybar >/dev/null; do sleep 1; done
 polybar -q -c ~/.config/polybar/topconfig.ini topbar & jobs -p > /dev/shm/topbarpid
 sleep 1
 polybar -q -c ~/.config/polybar/blconfig.ini blbar &
+sleep 1
+polybar -q -c ~/.config/polybar/brconfig.ini brbar &
 

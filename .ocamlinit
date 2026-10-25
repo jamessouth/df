@@ -2,3 +2,5 @@
 #thread;;
 #require "core";;
 open Core;;
+#require "uuseg";;
+#require "uucp";;
