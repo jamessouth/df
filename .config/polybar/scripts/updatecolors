@@ -1,0 +1,104 @@
+#!/usr/bin/env bash
+
+crops=(
+  "20x20+1043+0"
+  "20x20+1063+0"
+  "20x20+1100+0"
+  "20x20+1120+0"
+#  "20x20+230+0"
+#  "20x20+250+0"
+#  "20x20+270+0"
+#  "20x20+290+0"
+#  "20x20+310+0"
+#  "20x20+330+0"
+#  "20x20+350+0"
+#  "20x20+370+0"
+#  "20x20+390+0"
+#  "20x20+410+0"
+#  "20x20+430+0"
+#  "20x20+450+0"
+#  "20x20+470+0"
+#  "20x20+490+0"
+#  "20x20+510+0"
+#  "20x20+530+0"
+#  "20x20+550+0"
+#  "20x20+570+0"
+#  "20x20+590+0"
+#  "20x20+610+0"
+#  "20x20+630+0"
+#  "20x20+650+0"
+#  "20x20+670+0"
+#  "20x20+690+0"
+#  "20x20+710+0"
+#  "20x20+730+0"
+#  "20x20+750+0"
+#  "20x20+770+0"
+#  "20x20+790+0"
+#  "20x20+810+0"
+#  "20x20+1070+0"
+#  "20x20+1110+0"
+#  "20x20+1130+0"
+#  "20x20+1170+0"
+#  "20x20+1210+0"
+#  "20x20+1230+0"
+)
+
+loadcolors(){
+
+	local im_args=( "$f" "-write" "mpr:src" "+delete" )
+
+	local g
+	for g in "${crops[@]}"; do
+	  im_args+=( "(" "mpr:src" "-crop" "$g" "-scale" "1x1!" "-colorspace" "HSL" "-fx" "channel(((u.r + (0.4 + rand()*0.2)) % 1), 0.9 + rand()*0.1, u.b > 0.5 ? (0.1 + rand()*0.1) : (0.9 + rand()*0.1))" "-colorspace" "sRGB" "-depth" "8" "-format" "#%[hex:u]\n" "-write" "info:" ")" )
+	done
+
+	im_args+=("null:")
+
+	mapfile -t cols < <(magick "${im_args[@]}")
+
+}
+
+
+#echo "${cols[0]}"
+#echo "cols[1]"
+#echo "${colors[2]}"
+#echo "${colors[3]}"
+#echo "${colors[4]}"
+#echo "${colors[5]}"
+#echo "${colors[6]}"
+#echo "${colors[7]}"
+#echo "${colors[8]}"
+#echo "${colors[9]}"
+#echo "${colors[10]}"
+#echo "${colors[11]}"
+#echo "${colors[12]}"
+#echo "${colors[13]}"
+#echo "${colors[14]}"
+#echo "${colors[15]}"
+#echo "${colors[16]}"
+#echo "${colors[17]}"
+#echo "${colors[18]}"
+#echo "${colors[19]}"
+#echo "${colors[20]}"
+#echo "${colors[21]}"
+#echo "${colors[22]}"
+#echo "${colors[23]}"
+#echo "${colors[24]}"
+#echo "${colors[25]}"
+#echo "${colors[26]}"
+#echo "${colors[27]}"
+#echo "${colors[28]}"
+#echo "${colors[29]}"
+#echo "${colors[30]}"
+#echo "${colors[31]}"
+#echo "${colors[32]}"
+#echo "${colors[33]}"
+#echo "${colors[34]}"
+#echo "${colors[35]}"
+#echo "${colors[36]}"
+#echo "${colors[37]}"
+#echo "${colors[38]}"
+#echo "${colors[39]}"
+#
+
+
