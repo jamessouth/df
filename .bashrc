@@ -61,20 +61,15 @@ PROMPT_COMMAND=setv
 
 PS1="$BG$TRANSP$FG\$COLOR1\]$icon1$BG\$COLOR1\]$FG$TRANSP$BG\$COLOR1\]$FG$BASE2 д₺ϑя $BG\$COLOR2\]$FG\$COLOR1\]$icon2$BG\$COLOR2\]$FG$BASE03\$(get_branch) $BG\$COLOR3\]$FG\$COLOR2\]$icon2$BG\$COLOR3\]$FG$BASE2 \w $BG\$COLOR4\]$FG\$COLOR3\]$icon2$BG\$COLOR4\]$FG$BASE2     \[\e[0m\]$FG\$COLOR4\]$icon2\[\e[0m\] "
 
-alias tvon='xrandr --output HDMI-1 --mode 1360x768 --pos 3x0'
-alias tvoff='xrandr --output HDMI-1 --off'
 alias ls="ls -A --color=auto"
 alias ll="ls -Al --color=auto"
 alias v="vim"
 alias nv="nvim"
 alias cfg='/usr/bin/git --git-dir=/home/baldric/.df/ --work-tree=/home/baldric'
-alias kd="kitty +kitten themes --reload-in=all SolarizedDark"
-alias kl="kitty +kitten themes --reload-in=all SolarizedLight"
 alias q="qimgv"
 alias z="zathura"
 alias ab="(crontab -l > crontemp; sed -E 's/(.+nitrogen.+)/#\1/' crontemp | crontab > /dev/null; rm crontemp; xwinwrap -b -fs -sp -nf -ov -- glslideshow --duration 30 --pan 30 -root -window-id WID > /dev/null 2>&1 &)"
 alias ba="(pkill glslideshow;crontab -l > crontemp; sed -E 's/#((\* ){5}nitrogen)/\1/' crontemp | crontab > /dev/null; rm crontemp)"
-alias sshcc="kitty +kitten ssh cc"
 
 zombies() {
     ps -eo pid,ppid,stat,cmd | awk '$3 ~ /^Z/'

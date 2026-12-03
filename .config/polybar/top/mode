@@ -1,0 +1,7 @@
+[module/mode]
+type = custom/ipc
+
+hook-0 = ~/.config/polybar/scripts/mode
+
+click-left = "#mode.hook.0"
+

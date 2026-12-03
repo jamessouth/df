@@ -12,10 +12,11 @@ font-1 = BinaryClock:style=BoldMono:size=15;4
 font-2 = FiraCode Nerd Font Mono:style=Regular:size=18;4
 font-3 = UnifrakturCook:style=Bold:size=16;3
 font-4 = Limelight:style=Regular:size=20;6
+font-5 = BinaryClock:style=RegularBlockMono:size=15;4
 
 modules-left = battery filesystem pulseaudio backlight nightlight 
 modules-center = bspwm 
-modules-right = keyd bluetooth tv ping killswitch date 
+modules-right = mode keyd bluetooth tv ping killswitch date 
 
 enable-ipc = true
 wm-name = polybarT

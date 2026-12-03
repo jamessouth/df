@@ -5,11 +5,11 @@
     "biome.suggestInstallingGlobally": false,
     "breadcrumbs.enabled": false,
     "calva.fmt.configPath": "CLOJURE-LSP",
-    "commentAnchors.scrollPosition": "center",
     "commentAnchors.parseDelay": 1500,
-    "commentAnchors.workspace.matchFiles": "**/*.java",
+    "commentAnchors.scrollPosition": "center",
     "commentAnchors.tags.displayInSidebar": false,
     "commentAnchors.tags.displayLineNumber": false,
+    "commentAnchors.workspace.matchFiles": "**/*.java",
     "cSpell.enabledFileTypes": {
         "csharp": false,
         "go": false,
@@ -76,22 +76,42 @@
         "*.resi": "${capture}.res"
     },
     "files.simpleDialog.enable": true,
+    "files.watcherExclude": {
+        "**/_build/**": true,
+        "**/_opam/**": true,
+        "**/node_modules/**": true
+    },
     "git.openRepositoryInParentFolders": "never",
     "go.diagnostic.vulncheck": "Off",
     "gopls": {
         "ui.semanticTokens": true
     },
     "go.toolsManagement.autoUpdate": true,
+    "json.schemaDownload.trustedDomains": {
+        "https://schemastore.azurewebsites.net/": true,
+        "https://raw.githubusercontent.com/": true,
+        "https://www.schemastore.org/": true,
+        "https://json.schemastore.org/": true,
+        "https://json-schema.org/": true,
+        "https://biomejs.dev": true
+    },
     "json.schemas": [],
     "markdown.preview.scrollEditorWithPreview": false,
     "markdown.preview.scrollPreviewWithEditor": false,
+    "network.meteredConnection": "off",
     "prettier.singleQuote": true,
     "redhat.telemetry.enabled": false,
-    "rescript.settings.autoRunCodeAnalysis": true,
-    "rescript.settings.inlayHints.maxLength": 60,
     "rescript.settings.askToStartBuild": false,
+    "rescript.settings.autoRunCodeAnalysis": true,
     "rescript.settings.codeLens": true,
+    "rescript.settings.inlayHints.maxLength": 60,
+    "search.exclude": {
+        "**/_build/**": true,
+        "**/_opam/**": true
+    },
     "search.useReplacePreview": false,
+    "terminal.integrated.defaultProfile.linux": "bash",
+    "terminal.integrated.initialHint": false,
     "terminal.integrated.profiles.linux": {
         "bash": {
             "path": "/usr/bin/bash",
@@ -102,13 +122,25 @@
             "icon": "terminal-bash"
         }
     },
-    "terminal.integrated.defaultProfile.linux": "bash",
+    "terminal.integrated.stickyScroll.enabled": false,
     "update.mode": "none",
+    "window.autoDetectColorScheme": true,
+    "window.customTitleBarVisibility": "never",
+    "window.menuBarVisibility": "toggle",
+    "window.titleBarStyle": "native",
     "window.zoomLevel": -1,
-    "workbench.colorTheme": "Better Selenized Dark",
+    "workbench.colorCustomizations": {
+        "editor.wordHighlightBackground": "#ff000055"
+    },
     "workbench.editor.enablePreview": false,
+    "workbench.editor.tabSizing": "shrink",
+    "workbench.editor.tabSizingFixedMaxWidth": 140,
+    "workbench.editor.tabSizingFixedMinWidth": 140,
     "workbench.editor.wrapTabs": true,
     "workbench.enableExperiments": false,
+    "workbench.layoutControl.type": "menu",
+    "workbench.preferredDarkColorTheme": "Better Selenized Dark",
+    "workbench.preferredLightColorTheme": "Better Selenized Light",
     "workbench.settings.enableNaturalLanguageSearch": false,
     "workbench.sideBar.location": "left",
     "workbench.startupEditor": "none",
@@ -141,35 +173,5 @@
     },
     "[vue]": {
         "editor.defaultFormatter": "biomejs.biome"
-    },
-    "workbench.layoutControl.type": "menu",
-    "window.customTitleBarVisibility": "never",
-    "window.titleBarStyle": "native",
-    "terminal.integrated.stickyScroll.enabled": false,
-    "terminal.integrated.initialHint": false,
-    "json.schemaDownload.trustedDomains": {
-        "https://schemastore.azurewebsites.net/": true,
-        "https://raw.githubusercontent.com/": true,
-        "https://www.schemastore.org/": true,
-        "https://json.schemastore.org/": true,
-        "https://json-schema.org/": true,
-        "https://biomejs.dev": true
-    },
-    "workbench.editor.tabSizing": "shrink",
-    "workbench.editor.tabSizingFixedMinWidth": 140,
-    "workbench.editor.tabSizingFixedMaxWidth": 140,
-    "window.menuBarVisibility": "toggle",
-    "files.watcherExclude": {
-        "**/_build/**": true,
-        "**/_opam/**": true,
-        "**/node_modules/**": true
-    },
-    "search.exclude": {
-        "**/_build/**": true,
-        "**/_opam/**": true
-    },
-    "workbench.colorCustomizations": {
-        "editor.wordHighlightBackground": "#ff000055"
-    },
-    "network.meteredConnection": "off"
+    }
 }

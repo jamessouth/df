@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 
+echo "󰖔" > /dev/shm/mode_icon
 echo "" > /dev/shm/bluetooth_icon
 echo "" > /dev/shm/tv_icon
 

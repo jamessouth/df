@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+
+if [[ "$(gsettings get org.gnome.desktop.interface color-scheme)" == "'prefer-dark'" ]]; then
+	setting='prefer-light'
+	icon='󰖨' 
+else
+	setting='prefer-dark'
+	icon='󰖔' 
+fi
+
+gsettings set org.gnome.desktop.interface color-scheme "$setting"
+echo ${icon} > /dev/shm/mode_icon_tmp
+mv /dev/shm/mode_icon_tmp /dev/shm/mode_icon
+echo "%{F$(cat /dev/shm/mode_lab_color)}%{T1}md %{F$(cat /dev/shm/mode_out_color)}%{T3}${icon}" 
+
