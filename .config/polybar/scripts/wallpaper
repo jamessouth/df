@@ -82,7 +82,7 @@ while true; do
         fi
 
         name=$(basename -- "$f" | sed -e 's/\.[^.]*$//' -e 's/_/ /g')
-        ~/.config/polybar/scripts/chyron.exe scroll $(printf '%s' "$name") -w "$WIDTH" -s "$DELAY" -p '|' -x '|' &
+        chyron scroll $(printf '%s' "$name") -w "$WIDTH" -s "$DELAY" &
         chypid=$!
 
         sleep "$INTERVAL" &

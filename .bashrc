@@ -90,8 +90,8 @@ export PATH=$PATH:/usr/lib/xscreensaver
 complete -C /usr/bin/aws_completer aws
 
 export CGO_ENABLED=0
-export HISTSIZE=25000
-export HISTFILESIZE=25000
+export HISTSIZE=55000
+export HISTFILESIZE=55000
 export HISTCONTROL=ignoreboth
 export EDITOR=vim
 #-------------------------------------------------------------

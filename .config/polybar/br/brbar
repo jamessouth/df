@@ -13,6 +13,7 @@ font-1 = FiraCode Nerd Font Mono:style=Regular:size=18;4
 font-2 = FiraCode Nerd Font Mono:style=Regular:size=13;3
 font-3 = DejaVu Sans:size=11;2
 font-4 = Zen Antique:size=11;2
+font-5 = Binary Clock Mono:style=Square Full:size=15;4
 
 modules-center = memory cpu time updates
 
