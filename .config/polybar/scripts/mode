@@ -11,5 +11,5 @@ fi
 gsettings set org.gnome.desktop.interface color-scheme "$setting"
 echo ${icon} > /dev/shm/mode_icon_tmp
 mv /dev/shm/mode_icon_tmp /dev/shm/mode_icon
-echo "%{F$(cat /dev/shm/mode_lab_color)}%{T1}md %{F$(cat /dev/shm/mode_out_color)}%{T3}${icon}" 
+echo "%{F$(cat /dev/shm/mode_lab_color)}%{T1}md %{F$(cat /dev/shm/mode_out_color)}%{T2}${icon}" 
 

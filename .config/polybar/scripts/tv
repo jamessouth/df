@@ -13,5 +13,5 @@ fi
 
 echo ${icon} > /dev/shm/tv_icon_tmp
 mv /dev/shm/tv_icon_tmp /dev/shm/tv_icon
-echo "%{F$(cat /dev/shm/tv_lab_color)}%{T1}tv %{F$(cat /dev/shm/tv_out_color)}%{T3}${icon}" 
+echo "%{F$(cat /dev/shm/tv_lab_color)}%{T1}tv %{F$(cat /dev/shm/tv_out_color)}%{T2}${icon}" 
 

@@ -3,7 +3,7 @@ type = internal/cpu
 
 interval = 1
 
-label = %{T2}%percentage%
+label = %{T3}%percentage%
 format-foreground = ${colors.green}
 format-prefix = "%{T1}cpu "
 

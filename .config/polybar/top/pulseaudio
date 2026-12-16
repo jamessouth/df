@@ -1,11 +1,11 @@
 [module/pulseaudio]
 type = internal/pulseaudio
 
-label-volume = %{T2}%percentage%
+label-volume = %{T7}%percentage%
 format-volume-foreground = ${colors.green}
 format-volume-prefix = "%{T1}vol "
 
-label-muted = %{T2}%percentage%
+label-muted = %{T7}%percentage%
 format-muted-foreground = ${colors.red}
 format-muted-prefix = "%{T1}vol "
 

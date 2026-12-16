@@ -4,7 +4,7 @@ type = internal/fs
 mount-0 = /
 interval = 100000
 
-label-mounted = %{T2}%percentage_free%
+label-mounted = %{T5}%percentage_free%
 format-mounted-foreground = ${colors.yellow}
 format-mounted-prefix = "%{T1}hd "
 

@@ -4,7 +4,7 @@ type = custom/script
 exec = ~/.config/polybar/scripts/udscript
 interval = 43200
 
-label = %{T2}%output%
+label = %{T3}%output%
 format-foreground = ${colors.violet}
 format-prefix = "%{T1}ud "
 

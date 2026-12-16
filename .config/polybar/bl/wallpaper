@@ -3,12 +3,13 @@ type = custom/script
 
 ;ARGS - directory, interval, chyron width, chyron delay
 exec = ~/.config/polybar/scripts/wallpaper /home/baldric/Pictures/bgs 60 7 600
-;exec = chyron CHYRON
+;exec = chyron split-flap alpha CHYRON -w 10 -a Lowers,Uppers,Numbers,Symbols1,Symbols2 -d Short
+;exec = echo CHYRON
 
 tail = true
 
 format-foreground = ${colors.green}
-;format-foreground = #d1d7e0
+;format-foreground = #1f2328
 format-prefix = "%{T1}wp "
 label = %{T3}%output%
 ;label = %{T6}%output%

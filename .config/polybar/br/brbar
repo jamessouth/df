@@ -9,11 +9,10 @@ padding-left = 1
 padding-right = 1
 
 font-0 = ManufacturingConsent:style=Regular:size=18;2
-font-1 = FiraCode Nerd Font Mono:style=Regular:size=18;4
-font-2 = FiraCode Nerd Font Mono:style=Regular:size=13;3
-font-3 = DejaVu Sans:size=11;2
-font-4 = Zen Antique:size=11;2
-font-5 = Binary Clock Mono:style=Square Full:size=15;4
+font-1 = Binary Clock Mono:style=Square Full:size=15;4
+font-2 = Binary Clock Mono:style=Round Bold:size=15;4
+font-3 = Binary Clock Mono:style=Square Bold:size=15;4
+font-4 = FiraCode Nerd Font Mono:style=Regular:size=17;4
 
 modules-center = memory cpu time updates
 

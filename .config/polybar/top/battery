@@ -8,13 +8,13 @@ adapter = AC
 poll-interval = 8000
 time-format = %R
 
-label-charging = %{T1}%percentage%
+label-charging = %{T4}%percentage%
 format-charging-font = 1
 format-charging-foreground = ${colors.base2}
 format-charging-background = ${colors.green}
 format-charging-padding = 4px
 
-label-discharging = %{T1}%percentage%
+label-discharging = %{T4}%percentage%
 format-discharging-font = 1
 format-discharging-foreground = ${colors.red}
 format-discharging-background = ${colors.base2}

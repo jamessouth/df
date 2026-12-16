@@ -4,7 +4,7 @@ height = 20
 ;height = 40
 fixed-center = true
 background = ${colors.transp}
-;background = #000000
+;background = #ffffff
 ;module-margin-right = 4
 padding-left = 1
 padding-right = 1
@@ -14,7 +14,7 @@ font-1 = FiraCode Nerd Font Mono:style=Regular:size=18;4
 font-2 = FiraCode Nerd Font Mono:style=Regular:size=13;3
 font-3 = DejaVu Sans:size=11;2
 font-4 = Zen Antique:size=11;2
-font-5 = Quintessential:style=Regular:size=32;4
+;font-5 = Libertinus Mono:style=Regular:size=44;9
 
 modules-left = menu
 modules-center = wallpaper

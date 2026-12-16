@@ -53,8 +53,8 @@ while true; do
         echo "$mdocolor" > /dev/shm/mode_out_color_tmp
         mv /dev/shm/mode_out_color_tmp /dev/shm/mode_out_color
 
-        polybar-msg -p "$tbpid" action mode send "%{F$mdlcolor}%{T1}md %{F$mdocolor}%{T3}$(cat /dev/shm/mode_icon)" > /dev/null
-        #polybar-msg -p 25768 action mode send "%{F$mdlcolor}%{T1}md %{F$mdocolor}%{T3}$(cat /dev/shm/mode_icon)"
+        polybar-msg -p "$tbpid" action mode send "%{F$mdlcolor}%{T1}md %{F$mdocolor}%{T2}$(cat /dev/shm/mode_icon)" > /dev/null
+        #polybar-msg -p 25768 action mode send "%{F$mdlcolor}%{T1}md %{F$mdocolor}%{T2}$(cat /dev/shm/mode_icon)"
 
 
         echo "$btlcolor" > /dev/shm/bluetooth_lab_color_tmp
@@ -63,8 +63,8 @@ while true; do
         echo "$btocolor" > /dev/shm/bluetooth_out_color_tmp
         mv /dev/shm/bluetooth_out_color_tmp /dev/shm/bluetooth_out_color
 
-        polybar-msg -p "$tbpid" action bluetooth send "%{F$btlcolor}%{T1}bt %{F$btocolor}%{T3}$(cat /dev/shm/bluetooth_icon)" > /dev/null
-        #polybar-msg -p 64643 action bluetooth send "%{F$btlcolor}%{T1}bt %{F$btocolor}%{T3}$(cat /dev/shm/bluetooth_icon)"
+        polybar-msg -p "$tbpid" action bluetooth send "%{F$btlcolor}%{T1}bt %{F$btocolor}%{T2}$(cat /dev/shm/bluetooth_icon)" > /dev/null
+        #polybar-msg -p 64643 action bluetooth send "%{F$btlcolor}%{T1}bt %{F$btocolor}%{T2}$(cat /dev/shm/bluetooth_icon)"
 
 
         echo "$tvlcolor" > /dev/shm/tv_lab_color_tmp
@@ -73,8 +73,8 @@ while true; do
         echo "$tvocolor" > /dev/shm/tv_out_color_tmp
         mv /dev/shm/tv_out_color_tmp /dev/shm/tv_out_color
 
-        polybar-msg -p "$tbpid" action tv send "%{F$tvlcolor}%{T1}tv %{F$tvocolor}%{T3}$(cat /dev/shm/tv_icon)" > /dev/null
-        #polybar-msg -p 64643 action tv send "%{F$tvlcolor}%{T1}tv %{F$tvocolor}%{T3}$(cat /dev/shm/tv_icon)"
+        polybar-msg -p "$tbpid" action tv send "%{F$tvlcolor}%{T1}tv %{F$tvocolor}%{T2}$(cat /dev/shm/tv_icon)" > /dev/null
+        #polybar-msg -p 64643 action tv send "%{F$tvlcolor}%{T1}tv %{F$tvocolor}%{T2}$(cat /dev/shm/tv_icon)"
 
         if [ -n "$chypid" ]; then
             kill "$chypid" 2>/dev/null
